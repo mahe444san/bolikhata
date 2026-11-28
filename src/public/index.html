@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BoliKhata - Voice Ledger for Bharat</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="top-bar">
+      <div>
+        <h1>BoliKhata</h1>
+        <p class="subtitle">Bolkar hisab rakhein</p>
+      </div>
+      <div class="controls">
+        <label class="sr-only" for="languageSelect">Voice language</label>
+        <select id="languageSelect">
+          <option value="hi-IN">Hindi / Hinglish</option>
+          <option value="te-IN">Telugu / Tenglish</option>
+          <option value="ta-IN">Tamil / Tanglish</option>
+          <option value="mr-IN">Marathi</option>
+          <option value="bn-IN">Bengali</option>
+          <option value="en-IN">English India</option>
+        </select>
+        <span id="keyStatusBadge" class="badge badge-warn">LLM key not set</span>
+      </div>
+    </header>
+
+    <section class="summary-grid" aria-label="Today's ledger summary">
+      <article class="card card-income"><span class="card-label">Today's Income</span><strong id="totalIncome" class="card-value">₹0</strong></article>
+      <article class="card card-spend"><span class="card-label">Today's Spend</span><strong id="totalSpend" class="card-value">₹0</strong></article>
+      <article class="card card-udhaar"><span class="card-label">Pending Udhaar</span><strong id="totalUdhaar" class="card-value">₹0</strong></article>
+    </section>
+
+    <section class="voice-panel">
+      <button id="micButton" type="button" class="mic-btn" aria-pressed="false">
+        <span class="mic-dot"></span><span id="micLabel">Tap &amp; Speak</span>
+      </button>
+      <div class="input-row">
+        <label class="sr-only" for="transcriptInput">Ledger instruction</label>
+        <input id="transcriptInput" type="text" placeholder='Try "Ramesh ko 250 udhaar diya"' />
+        <button id="sendBtn" type="button" class="btn-primary">Process</button>
+        <button id="undoBtn" type="button" class="btn-secondary">Undo Last</button>
+      </div>
+      <div class="sample-chips">
+        <button type="button" class="chip" data-phrase="Ramesh ko 250 udhaar diya">Ramesh ko 250 udhaar diya</button>
+        <button type="button" class="chip" data-phrase="Aaj 800 ki sale hui">Aaj 800 ki sale hui</button>
+        <button type="button" class="chip" data-phrase="120 ka chai aur kiraya kharcha">120 ka chai aur kiraya kharcha</button>
+        <button type="button" class="chip" data-phrase="Nahi Ramesh ka 350 karo">Nahi Ramesh ka 350 karo</button>
+        <button type="button" class="chip" data-phrase="Aaj ka hisab batao">Aaj ka hisab batao</button>
+      </div>
+      <div id="confirmationBox" class="confirm-box hidden">
+        <p id="confirmText"></p>
+        <div class="confirm-actions">
+          <button id="confirmYesBtn" type="button" class="btn-primary">Confirm Entry</button>
+          <button id="confirmCancelBtn" type="button" class="btn-secondary">Cancel</button>
+        </div>
+      </div>
+      <div id="assistantReply" class="reply-box" role="status" aria-live="polite">Tap the mic or pick a sample phrase.</div>
+    </section>
+
+    <section class="entries-section">
+      <div class="section-header">
+        <h2>Recent Entries</h2>
+        <button id="resetDemoBtn" type="button" class="btn-link">Reset Demo Data</button>
+      </div>
+      <ul id="entriesList" class="entries-list"></ul>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
